@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>领导工作安排</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="top-row">
+      <div>
+        <div class="title">工作安排</div>
+        <div class="subtitle">选人填写 · 改名排序 · 一键出 Word</div>
+      </div>
+      <label class="date-pill">
+        <span class="date-text" id="dateLabel">—</span>
+        <span class="date-arrow">▾</span>
+        <input type="date" id="dateInput" />
+      </label>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-meta">
+        <span id="filledText">已填写 0/10 人</span>
+        <span class="progress-tip" id="progressTip">还有 10 人未填</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+      <div class="quick-row">
+        <button type="button" class="quick-btn" id="btnCopyY2T">昨日→今日</button>
+        <button type="button" class="quick-btn" id="btnNextUnfilled">下一位未填</button>
+      </div>
+    </div>
+
+    <div class="people" id="people"></div>
+
+    <div class="sheet" id="sheet">
+      <div class="sheet-head">
+        <div class="sheet-name-wrap">
+          <input
+            class="sheet-name"
+            id="nameInput"
+            maxlength="8"
+            placeholder="输入领导姓名"
+          />
+          <span class="edit-hint">点这里可改名，右侧可调顺序</span>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="icon-btn" id="btnMoveUp">↑</button>
+          <button type="button" class="icon-btn" id="btnMoveDown">↓</button>
+        </div>
+      </div>
+
+      <div class="seg">
+        <button type="button" class="seg-item on" data-tab="today" id="tabToday">今日安排</button>
+        <button type="button" class="seg-item" data-tab="yesterday" id="tabYesterday">昨日情况</button>
+      </div>
+
+      <div id="fieldsToday">
+        <div class="field-card">
+          <div class="field-label">
+            <span class="badge am">上午</span>
+            <span>今日上午</span>
+          </div>
+          <textarea
+            class="field-input"
+            id="today_am"
+            maxlength="2000"
+            placeholder="粘贴安排，多项可换行或 1. 2."
+          ></textarea>
+        </div>
+        <div class="field-card">
+          <div class="field-label">
+            <span class="badge pm">下午</span>
+            <span>今日下午</span>
+          </div>
+          <textarea
+            class="field-input"
+            id="today_pm"
+            maxlength="2000"
+            placeholder="粘贴安排"
+          ></textarea>
+        </div>
+      </div>
+
+      <div id="fieldsYesterday" class="hidden">
+        <div class="field-card">
+          <div class="field-label">
+            <span class="badge am">上午</span>
+            <span>昨日上午</span>
+          </div>
+          <textarea
+            class="field-input"
+            id="yesterday_am"
+            maxlength="2000"
+            placeholder="粘贴安排"
+          ></textarea>
+        </div>
+        <div class="field-card">
+          <div class="field-label">
+            <span class="badge pm">下午</span>
+            <span>昨日下午</span>
+          </div>
+          <textarea
+            class="field-input"
+            id="yesterday_pm"
+            maxlength="2000"
+            placeholder="粘贴安排"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <button type="button" class="btn ghost" id="btnClear">清空安排</button>
+    <button type="button" class="btn primary" id="btnGenerate">生成 Word</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal">
+      <h3 id="modalTitle">提示</h3>
+      <p id="modalContent"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="modalCancel">取消</button>
+        <button type="button" class="btn primary" id="modalOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./fillDocx.bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
